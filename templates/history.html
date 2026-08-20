@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}
+Prediction History | StudentGuard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <span class="section-label">
+                RECORDS
+            </span>
+
+            <h1>
+                Prediction History
+            </h1>
+
+            <p>
+                Previously generated student risk assessments.
+            </p>
+
+        </div>
+
+
+        <a href="{{ url_for('main.predict') }}"
+           class="btn btn-primary">
+
+            + New Prediction
+
+        </a>
+
+    </div>
+
+
+    <div class="table-card">
+
+        {% if records %}
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Student
+                        </th>
+
+                        <th>
+                            Prediction
+                        </th>
+
+                        <th>
+                            Probability
+                        </th>
+
+                        <th>
+                            Risk
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>
+                            {{ record["id"] }}
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                {{ record["student_name"] }}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="prediction-badge
+                                {% if record['prediction'] == 'Dropout' %}
+                                    badge-dropout
+                                {% elif record['prediction'] == 'Enrolled' %}
+                                    badge-enrolled
+                                {% else %}
+                                    badge-graduate
+                                {% endif %}
+                            ">
+
+                                {{ record["prediction"] }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            {{ record["probability"] }}%
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="risk-badge
+                                {% if record['risk_level'] == 'High' %}
+                                    badge-high
+                                {% elif record['risk_level'] == 'Medium' %}
+                                    badge-medium
+                                {% else %}
+                                    badge-low
+                                {% endif %}
+                            ">
+
+                                {{ record["risk_level"] }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            {{ record["created_at"] }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📋
+            </div>
+
+            <h3>
+                No predictions yet
+            </h3>
+
+            <p>
+                Once you perform a student assessment,
+                the result will appear here.
+            </p>
+
+
+            <a href="{{ url_for('main.predict') }}"
+               class="btn btn-primary">
+
+                Create First Prediction
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

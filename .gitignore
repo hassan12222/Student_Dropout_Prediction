@@ -1,0 +1,15 @@
+# Ignore model files
+models/best_model_pipeline.pkl
+models/early_warning_model.pkl
+*.pkl
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# VS Code
+.vscode/

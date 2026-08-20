@@ -1,0 +1,853 @@
+{% extends "base.html" %}
+
+{% block title %}
+Predict Student Risk | StudentGuard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-container">
+    {% if error %}
+
+<div class="error-message">
+
+    <strong>Prediction Error:</strong>
+
+    <p>{{ error }}</p>
+
+</div>
+
+{% endif %}
+
+    <div class="page-header">
+
+        <div>
+
+            <span class="section-label">
+                AI ASSESSMENT
+            </span>
+
+            <h1>
+                Student Risk Assessment
+            </h1>
+
+            <p>
+                Enter the student's information to generate
+                an early-warning prediction.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form action="{{ url_for('main.predict') }}"
+          method="POST"
+          class="prediction-form">
+
+
+        <!-- STUDENT INFORMATION -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h2>
+                        Student Information
+                    </h2>
+
+                    <p>
+                        Basic student information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input type="text"
+                           name="student_name"
+                           placeholder="Enter student name"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Age at Enrollment
+                    </label>
+
+                    <input type="number"
+                           name="age"
+                           min="17"
+                           max="70"
+                           placeholder="e.g. 20"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Gender
+                    </label>
+
+                    <select name="gender"
+                            required>
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="0">
+                            Female
+                        </option>
+
+                        <option value="1">
+                            Male
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+    <label>
+        Marital Status
+    </label>
+
+    <select name="marital_status" required>
+
+        <option value="">
+            Select Marital Status
+        </option>
+
+        <option value="1">
+            Single
+        </option>
+
+        <option value="2">
+            Married
+        </option>
+
+        <option value="3">
+            Widower
+        </option>
+
+        <option value="4">
+            Divorced
+        </option>
+
+        <option value="5">
+            Facto Union
+        </option>
+
+        <option value="6">
+            Legally Separated
+        </option>
+
+    </select>
+
+</div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Course
+                    </label>
+
+                    <select name="course"
+                            required>
+
+                        <option value="">
+                            Select Course
+                        </option>
+
+                        <option value="33">
+                            Course 33
+                        </option>
+
+                        <option value="171">
+                            Course 171
+                        </option>
+
+                        <option value="8014">
+                            Course 8014
+                        </option>
+
+                        <option value="9003">
+                            Course 9003
+                        </option>
+
+                        <option value="9070">
+                            Course 9070
+                        </option>
+
+                        <option value="9085">
+                            Course 9085
+                        </option>
+
+                        <option value="9119">
+                            Course 9119
+                        </option>
+
+                        <option value="9130">
+                            Course 9130
+                        </option>
+
+                        <option value="9147">
+                            Course 9147
+                        </option>
+
+                        <option value="9238">
+                            Course 9238
+                        </option>
+
+                        <option value="9254">
+                            Course 9254
+                        </option>
+
+                        <option value="9500">
+                            Course 9500
+                        </option>
+
+                        <option value="9556">
+                            Course 9556
+                        </option>
+
+                        <option value="9670">
+                            Course 9670
+                        </option>
+
+                        <option value="9773">
+                            Course 9773
+                        </option>
+
+                        <option value="9853">
+                            Course 9853
+                        </option>
+
+                        <option value="9991">
+                            Course 9991
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Nationality
+                    </label>
+
+                    <input type="number"
+                           name="nationality"
+                           value="1"
+                           required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMISSION -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h2>
+                        Admission & Background
+                    </h2>
+
+                    <p>
+                        Previous academic and admission information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Application Mode
+                    </label>
+
+                    <input type="number"
+                           name="application_mode"
+                           placeholder="e.g. 1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Application Order
+                    </label>
+
+                    <input type="number"
+                           name="application_order"
+                           min="0"
+                           max="9"
+                           value="1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Previous Qualification
+                    </label>
+
+                    <input type="number"
+                           name="previous_qualification"
+                           placeholder="e.g. 1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Previous Qualification Grade
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           name="previous_qualification_grade"
+                           placeholder="e.g. 130"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Admission Grade
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           name="admission_grade"
+                           placeholder="e.g. 130"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Daytime / Evening
+                    </label>
+
+                    <select name="daytime_attendance"
+                            required>
+
+                        <option value="1">
+                            Daytime
+                        </option>
+
+                        <option value="0">
+                            Evening
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Displaced Student
+                    </label>
+
+                    <select name="displaced"
+                            required>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Educational Special Needs
+                    </label>
+
+                    <select name="special_needs"
+                            required>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Mother's Qualification
+                    </label>
+
+                    <input type="number"
+                           name="mother_qualification"
+                           value="1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Father's Qualification
+                    </label>
+
+                    <input type="number"
+                           name="father_qualification"
+                           value="1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Mother's Occupation
+                    </label>
+
+                    <input type="number"
+                           name="mother_occupation"
+                           value="9"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Father's Occupation
+                    </label>
+
+                    <input type="number"
+                           name="father_occupation"
+                           value="9"
+                           required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FINANCIAL -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h2>
+                        Financial Information
+                    </h2>
+
+                    <p>
+                        Financial indicators associated with student status
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Tuition Fees Up-to-Date
+                    </label>
+
+                    <select name="tuition_up_to_date"
+                            required>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Debtor
+                    </label>
+
+                    <select name="debtor"
+                            required>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Scholarship Holder
+                    </label>
+
+                    <select name="scholarship_holder"
+                            required>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        International Student
+                    </label>
+
+                    <select name="international"
+                            required>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FIRST SEMESTER -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-number">
+                    04
+                </div>
+
+                <div>
+
+                    <h2>
+                        First Semester Performance
+                    </h2>
+
+                    <p>
+                        Academic performance available for early warning
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Units Credited
+                    </label>
+
+                    <input type="number"
+                           name="sem1_credited"
+                           min="0"
+                           value="0"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Units Enrolled
+                    </label>
+
+                    <input type="number"
+                           name="sem1_enrolled"
+                           min="0"
+                           value="6"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Units Evaluated
+                    </label>
+
+                    <input type="number"
+                           name="sem1_evaluations"
+                           min="0"
+                           value="6"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Units Approved
+                    </label>
+
+                    <input type="number"
+                           name="sem1_approved"
+                           min="0"
+                           value="5"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Semester Grade
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           name="sem1_grade"
+                           min="0"
+                           max="20"
+                           value="12"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Units Without Evaluation
+                    </label>
+
+                    <input type="number"
+                           name="sem1_without_evaluations"
+                           min="0"
+                           value="0"
+                           required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ECONOMIC -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-number">
+                    05
+                </div>
+
+                <div>
+
+                    <h2>
+                        Economic Indicators
+                    </h2>
+
+                    <p>
+                        Macroeconomic indicators associated with the dataset
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Unemployment Rate
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           name="unemployment_rate"
+                           value="11.1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Inflation Rate
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           name="inflation_rate"
+                           value="1.4"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        GDP
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           name="gdp"
+                           value="0.32"
+                           required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <div class="form-actions">
+
+            <button type="reset"
+                    class="btn btn-secondary">
+
+                Clear Form
+
+            </button>
+
+
+            <button type="submit"
+                    class="btn btn-primary btn-large">
+
+                Analyze Student Risk →
+
+            </button>
+
+        </div>
+
+
+    </form>
+
+</div>
+
+{% endblock %}

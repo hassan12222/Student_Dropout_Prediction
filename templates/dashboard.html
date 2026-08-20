@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | StudentGuard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-container">
+
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+
+        <div>
+
+            <span class="section-label">
+                OVERVIEW
+            </span>
+
+            <h1>
+                Student Risk Dashboard
+            </h1>
+
+            <p>
+                Overview of the student early warning system.
+            </p>
+
+        </div>
+
+
+        <a href="{{ url_for('main.predict') }}"
+           class="btn btn-primary">
+
+            + New Prediction
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         STAT CARDS
+    ====================================================== -->
+
+    <div class="stats-grid">
+
+
+        <!-- TOTAL ASSESSMENTS -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                👥
+            </div>
+
+            <div>
+
+                <span>
+                    Total Assessments
+                </span>
+
+                <h2>
+                    {{ total_predictions|default(0) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HIGH RISK -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon red">
+                ⚠
+            </div>
+
+            <div>
+
+                <span>
+                    High Risk
+                </span>
+
+                <h2>
+                    {{ high_risk|default(0) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MEDIUM RISK -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon yellow">
+                ◉
+            </div>
+
+            <div>
+
+                <span>
+                    Medium Risk
+                </span>
+
+                <h2>
+                    {{ medium_risk|default(0) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LOW RISK -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                ✓
+            </div>
+
+            <div>
+
+                <span>
+                    Low Risk
+                </span>
+
+                <h2>
+                    {{ low_risk|default(0) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PREDICTION OUTCOMES
+    ====================================================== -->
+
+    <div class="dashboard-card">
+
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    Prediction Outcomes
+                </h3>
+
+                <p>
+                    Distribution of predicted student outcomes
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="risk-distribution">
+
+
+            <!-- DROPOUT -->
+
+            <div class="distribution-item">
+
+                <div class="distribution-label">
+
+                    <span class="dot red-dot"></span>
+
+                    Dropout
+
+                </div>
+
+                <strong>
+                    {{ dropout_count|default(0) }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- ENROLLED -->
+
+            <div class="distribution-item">
+
+                <div class="distribution-label">
+
+                    <span class="dot yellow-dot"></span>
+
+                    Enrolled
+
+                </div>
+
+                <strong>
+                    {{ enrolled_count|default(0) }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- GRADUATE -->
+
+            <div class="distribution-item">
+
+                <div class="distribution-label">
+
+                    <span class="dot green-dot"></span>
+
+                    Graduate
+
+                </div>
+
+                <strong>
+                    {{ graduate_count|default(0) }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         DASHBOARD CONTENT
+    ====================================================== -->
+
+    <div class="dashboard-grid">
+
+
+
+        <!-- =================================================
+             RISK DISTRIBUTION
+        ================================================== -->
+
+        <div class="dashboard-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Risk Distribution
+                    </h3>
+
+                    <p>
+                        Current assessment overview
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="risk-distribution">
+
+
+                <!-- HIGH RISK -->
+
+                <div class="distribution-item">
+
+                    <div class="distribution-label">
+
+                        <span class="dot red-dot"></span>
+
+                        High Risk
+
+                    </div>
+
+                    <strong>
+                        {{ high_risk|default(0) }}
+                    </strong>
+
+                </div>
+
+
+
+                <!-- MEDIUM RISK -->
+
+                <div class="distribution-item">
+
+                    <div class="distribution-label">
+
+                        <span class="dot yellow-dot"></span>
+
+                        Medium Risk
+
+                    </div>
+
+                    <strong>
+                        {{ medium_risk|default(0) }}
+                    </strong>
+
+                </div>
+
+
+
+                <!-- LOW RISK -->
+
+                <div class="distribution-item">
+
+                    <div class="distribution-label">
+
+                        <span class="dot green-dot"></span>
+
+                        Low Risk
+
+                    </div>
+
+                    <strong>
+                        {{ low_risk|default(0) }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SYSTEM INFORMATION
+        ================================================== -->
+
+        <div class="dashboard-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        System Information
+                    </h3>
+
+                    <p>
+                        About the prediction model
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="system-info">
+
+
+                <!-- MODEL -->
+
+                <div>
+
+                    <span>
+                        Model
+                    </span>
+
+                    <strong>
+                        Logistic Regression
+                    </strong>
+
+                </div>
+
+
+
+                <!-- PREDICTION TYPE -->
+
+                <div>
+
+                    <span>
+                        Prediction Type
+                    </span>
+
+                    <strong>
+                        3-Class Classification
+                    </strong>
+
+                </div>
+
+
+
+                <!-- CLASSES -->
+
+                <div>
+
+                    <span>
+                        Classes
+                    </span>
+
+                    <strong>
+                        Dropout / Enrolled / Graduate
+                    </strong>
+
+                </div>
+
+
+
+                <!-- PURPOSE -->
+
+                <div>
+
+                    <span>
+                        Purpose
+                    </span>
+
+                    <strong>
+                        Early Intervention
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         QUICK ACTION
+    ====================================================== -->
+
+    <div class="dashboard-card quick-action">
+
+
+        <div>
+
+            <h3>
+                Need to assess another student?
+            </h3>
+
+            <p>
+                Create a new early-warning prediction.
+            </p>
+
+        </div>
+
+
+
+        <a href="{{ url_for('main.predict') }}"
+           class="btn btn-primary">
+
+            New Assessment →
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

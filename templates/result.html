@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}
+Prediction Result | StudentGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="page-container result-page">
+
+    <!-- ============================= -->
+    <!-- RESULT HEADER -->
+    <!-- ============================= -->
+
+    <div class="result-header">
+
+        <span class="section-label">
+            AI ASSESSMENT RESULT
+        </span>
+
+        <h1>
+            Student Risk Assessment
+        </h1>
+
+        <p>
+            Analysis completed for
+            <strong>{{ student_name or "Student" }}</strong>
+        </p>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- MAIN RESULT -->
+    <!-- ============================= -->
+
+    <div class="result-main">
+
+        <!-- PREDICTION CARD -->
+
+        <div class="result-card
+            {% if result.prediction == 'Dropout' %}
+                result-danger
+            {% elif result.prediction == 'Enrolled' %}
+                result-warning
+            {% else %}
+                result-success
+            {% endif %}
+        ">
+
+            <div class="result-icon">
+
+                {% if result.prediction == "Dropout" %}
+                    ⚠
+                {% elif result.prediction == "Enrolled" %}
+                    ◉
+                {% else %}
+                    ✓
+                {% endif %}
+
+            </div>
+
+            <span class="result-label">
+                PREDICTED OUTCOME
+            </span>
+
+            <h2>
+                {{ result.prediction }}
+            </h2>
+
+            <p>
+                Model confidence:
+                <strong>
+                    {{ result.probability }}%
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- RISK LEVEL CARD -->
+
+        <div class="risk-result-card">
+
+            <span class="result-label">
+                RISK LEVEL
+            </span>
+
+            <div class="risk-level
+                {% if result.risk_level == 'High' %}
+                    risk-high
+                {% elif result.risk_level == 'Medium' %}
+                    risk-medium
+                {% else %}
+                    risk-low
+                {% endif %}
+            ">
+
+                {{ result.risk_level }}
+
+            </div>
+
+            <p>
+
+                {% if result.risk_level == "High" %}
+
+                    This student may require
+                    immediate attention and follow-up.
+
+                {% elif result.risk_level == "Medium" %}
+
+                    Continued monitoring and
+                    academic support is recommended.
+
+                {% else %}
+
+                    The model indicates a relatively
+                    low immediate risk.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- PREDICTION PROBABILITIES -->
+    <!-- ============================= -->
+
+    <div class="form-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Prediction Probabilities
+                </h2>
+
+                <p>
+                    Probability assigned to each possible
+                    student outcome.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="probability-list">
+
+            {% if result.probabilities %}
+
+                {% for class_name, probability in result.probabilities.items() %}
+
+                <div class="probability-item">
+
+                    <div class="probability-header">
+
+                        <span>
+                            {{ class_name }}
+                        </span>
+
+                        <strong>
+                            {{ probability }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="probability-bar">
+
+                       <div
+    class="probability-fill
+        {% if class_name == 'Dropout' %}
+            fill-dropout
+        {% elif class_name == 'Enrolled' %}
+            fill-enrolled
+        {% else %}
+            fill-graduate
+        {% endif %}
+    "
+    style="--probability: {{ probability|float }}%;"
+>
+</div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    Prediction probabilities are not available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- EARLY WARNING -->
+    <!-- ============================= -->
+
+    {% if result.prediction == "Dropout" %}
+
+    <div class="warning-card">
+
+        <div class="warning-icon">
+            ⚠
+        </div>
+
+        <div>
+
+            <span class="result-label">
+                EARLY WARNING
+            </span>
+
+            <h3>
+                Student may require intervention
+            </h3>
+
+            <p>
+                The model has identified characteristics associated
+                with a higher likelihood of dropout. Consider
+                reviewing the student's academic and financial
+                situation and providing appropriate support.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ============================= -->
+    <!-- RECOMMENDATION -->
+    <!-- ============================= -->
+
+    <div class="recommendation-card">
+
+        <div class="recommendation-icon">
+            💡
+        </div>
+
+        <div>
+
+            <span class="result-label">
+                RECOMMENDED ACTION
+            </span>
+
+            <p>
+                {{ result.recommendation or
+                   "Continue monitoring the student's academic progress and provide appropriate support when necessary." }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- DISCLAIMER -->
+    <!-- ============================= -->
+
+    <div class="result-disclaimer">
+
+        <strong>
+            Important:
+        </strong>
+
+        This prediction is generated by a machine learning
+        model and should be used as a decision-support tool.
+        It should not be considered a definitive judgment about
+        a student's future academic outcome.
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- ACTION BUTTONS -->
+    <!-- ============================= -->
+
+    <div class="result-actions">
+
+        <a
+            href="{{ url_for('main.predict') }}"
+            class="btn btn-primary"
+        >
+            New Assessment
+        </a>
+
+
+        <a
+            href="{{ url_for('main.history') }}"
+            class="btn btn-secondary"
+        >
+            View History
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

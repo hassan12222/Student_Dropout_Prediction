@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | StudentGuard
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                AI-POWERED EARLY WARNING
+            </span>
+
+            <h1>
+                Identify Student Risk
+                <span>Before It's Too Late.</span>
+            </h1>
+
+            <p>
+
+                StudentGuard uses machine learning to analyze
+                student academic, financial and background
+                information and identify students who may need
+                additional support.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('main.predict') }}"
+                   class="btn btn-primary">
+
+                    Start Prediction →
+
+                </a>
+
+                <a href="{{ url_for('main.dashboard') }}"
+                   class="btn btn-secondary">
+
+                    View Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="prediction-preview">
+
+                <div class="preview-header">
+
+                    <span>
+                        AI Prediction
+                    </span>
+
+                    <span class="status-dot"></span>
+
+                </div>
+
+
+                <div class="preview-icon">
+                    ⚠
+                </div>
+
+
+                <h3>
+                    Early Warning Detected
+                </h3>
+
+                <p>
+                    Student may require additional
+                    academic support.
+                </p>
+
+
+                <div class="risk-bar">
+
+                    <div class="risk-progress"></div>
+
+                </div>
+
+
+                <div class="risk-info">
+
+                    <span>
+                        Risk Level
+                    </span>
+
+                    <strong>
+                        HIGH
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features-section">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            HOW IT WORKS
+        </span>
+
+        <h2>
+            Turning Student Data Into Early Action
+        </h2>
+
+        <p>
+            The system analyzes available student information
+            and generates an interpretable prediction.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                01
+            </div>
+
+            <h3>
+                Student Information
+            </h3>
+
+            <p>
+                Enter academic, demographic and financial
+                information about the student.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                02
+            </div>
+
+            <h3>
+                AI Analysis
+            </h3>
+
+            <p>
+                The trained machine learning model analyzes
+                the student's information.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                03
+            </div>
+
+            <h3>
+                Early Warning
+            </h3>
+
+            <p>
+                Receive the predicted outcome, probability,
+                risk level and recommended action.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta-section">
+
+    <div>
+
+        <h2>
+            Ready to assess a student?
+        </h2>
+
+        <p>
+            Start an AI-powered early warning assessment.
+        </p>
+
+    </div>
+
+
+    <a href="{{ url_for('main.predict') }}"
+       class="btn btn-light">
+
+        Start Assessment →
+
+    </a>
+
+</section>
+
+{% endblock %}
